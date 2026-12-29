@@ -15,7 +15,7 @@ University project. The code and user interface are in Serbian.
 
 ## Tech stack
 
-Java 17, Swing, TCP sockets with Java object serialization, JDBC, MySQL, Maven
+Java 17, Swing, TCP sockets with Java object serialization, JDBC, MySQL, Maven, JUnit 5
 
 ## Architecture
 
@@ -64,8 +64,16 @@ How a request is processed:
 
 6. Log in with username `demo` and password `demo1234`.
 
+## Tests
+
+JUnit tests cover the item total and the discount limit: 10 tickets have no discount, 11 tickets have 20%. Run them from the project root:
+
+```bash
+mvn test
+```
+
 ## Possible improvements
 
 - Prepared statements instead of building SQL from strings
 - Password hashing
-- Automated tests
+- Tests for the server and database code

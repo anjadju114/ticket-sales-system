@@ -14,6 +14,7 @@ import forme.ModForme;
 import java.awt.Frame;
 import javax.swing.JOptionPane;
 import models.TableModelStavkaRacuna;
+import obracun.ObracunRacuna;
 
 /**
  *
@@ -305,11 +306,11 @@ public class NovRacun extends javax.swing.JDialog {
         if (indeksPostojece != -1) {
             StavkaRacuna postojeca = tableModelStavki.getStavkaAt(indeksPostojece);
             int novaKolicina = postojeca.getKolicina() + kolicina;
-            double popust = novaKolicina > 10 ? 0.2 : 0.0;
+            double popust = ObracunRacuna.izracunajPopust(novaKolicina);
 
             postojeca.setKolicina(novaKolicina);
             postojeca.setPopust(popust);
-            postojeca.setIznos(novaKolicina * postojeca.getCena() * (1 - popust));
+            postojeca.setIznos(ObracunRacuna.izracunajIznos(novaKolicina, postojeca.getCena()));
 
             tableModelStavki.azurirajRed(indeksPostojece, postojeca);
         } else {
@@ -317,11 +318,11 @@ public class NovRacun extends javax.swing.JDialog {
             sr.setVrstaKarte(vk);
             sr.setKolicina(kolicina);
 
-            double popust = kolicina > 10 ? 0.2 : 0.0;
+            double popust = ObracunRacuna.izracunajPopust(kolicina);
 
             sr.setCena(vk.getCena());
             sr.setPopust(popust);
-            sr.setIznos(kolicina * vk.getCena() * (1 - popust));
+            sr.setIznos(ObracunRacuna.izracunajIznos(kolicina, vk.getCena()));
 
             tableModelStavki.dodaj(sr);
         }
